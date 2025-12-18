@@ -1,0 +1,21 @@
+.grid-container {
+    
+    display: grid;
+    /* Creates 3 columns, each 1 unit of available space (1fr) */
+    grid-template-columns: repeat(3, 1fr);
+    /* Creates 3 rows with the same height as the columns */
+    grid-template-rows: repeat(3, 1fr);
+    gap: 10px; /* Adjust the gap size as needed */
+    width: 300px; /* Set a desired width for the container */
+    aspect-ratio: 1; /* Ensures the entire container is a perfect square */
+}
+
+.cell {
+    background-color: lightgray;
+    border: 1px solid #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    aspect-ratio: 1; /* Ensures each individual cell is a perfect square */
+}

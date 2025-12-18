@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    
+    <title>Document</title>
+</head>
+<body>
+
+    <div class="game-container">
+
+    </div>
+    <h1>TIC TAC TOE</h1>
+    <h3 id="player-turn"></h3>
+<!-- 
+    <table class="board" >
+        <tr>
+            <td  class="cell" id="0 0"></td>
+            <td class="cell" id="0 1"></td>
+            <td class="cell" id="0 2"></td>
+        </tr>
+         <tr>
+            <td class="cell" id="1 0"></td>
+            <td class="cell" id="1 1"></td>
+            <td  class="cell" id="1 2"></td>
+        </tr>
+         <tr>
+            <td  class="cell" id="2 0"></td>
+            <td  class="cell" id="2 1"></td>
+            <td  class="cell" id="2 2"/></td>
+        </tr>
+    </table> -->
+
+    <div class="grid-container">
+    <div class="cell" id="0 0" disabled="true"></div>
+    <div class="cell" id="0 1" disabled="true"></div>
+    <div class="cell" id="0 2" disabled="true"></div>
+    <div class="cell" id="1 0" disabled="true"></div>
+    <div class="cell" id="1 1" disabled="true"></div>
+    <div class="cell" id="1 2" disabled="true"></div>
+    <div class="cell" id="2 0" disabled="true"></div>
+    <div class="cell" id="2 1" disabled="true"></div>
+    <div class="cell" id="2 2" disabled="true"></div>
+</div>
+
+<div>
+    <button id="start">Start</button>
+    <button id="reset">Reset</button>
+</div>
+    
+    
+</body>
+<script>
+    const startButton = document.getElementById("start");
+    const resetButton = document.getElementById("reset");
+    const playerTurnLabel = document.getElementById("player-turn");
+    let tieStatus=true;
+ let previousVal="";
+    let currentVal ="";
+    document.addEventListener('DOMContentLoaded', function() {
+
+      startButton.addEventListener('click', function(e){
+           startButton.disabled=true;
+           playerTurnLabel.innerText="Player X's Turn";
+            const boxes = document.querySelectorAll('.cell');
+
+boxes.forEach(box => {
+    //color the grid on mouseenter
+  box.addEventListener("click", () => {
+        box.disabled=false;
+        if(isWin()===false && box.innerText==="")
+      {
+        gamePlay(box);
+        if(isWin()===true)
+      { 
+        
+         alert("Click Reset to Start again!!");
+      }
+      
+ 
+        
+      }
+    
+  });
+});
+
+        });
+
+ resetButton.addEventListener('click', function(e){
+    reset();
+ })
+
+function reset()
+{
+
+    startButton.disabled=true;
+   // startButton.innerText="Start"
+    playerTurnLabel.innerText="";
+    previousVal="";
+    currentVal="";
+    const boxes = document.querySelectorAll('.cell');
+
+boxes.forEach(box => {
+        box.innerText="";
+        box.disabled=false;
+        
+});
+}
+    
+ function gamePlay(cell)
+{
+    
+   // startButton.textContent="Next";
+   
+ 
+    if(isWin()===false)
+    {
+       // let position = getPosition();
+        
+        //let currentCell = document.getElementById(position);
+        
+        if(cell.innerText==="")
+        {
+            if(previousVal==="" || previousVal==="O")
+    {
+        currentVal="X"
+        cell.innerHTML=currentVal;
+        previousVal=currentVal;
+        playerTurnLabel.innerText="Player O's Turn";
+    }
+    else {
+        currentVal="O"
+        cell.innerHTML=currentVal;
+        previousVal=currentVal;
+        playerTurnLabel.innerText="Player X's Turn";
+    }
+        }
+
+       
+    }
+ 
+}
+
+function isWin()
+{
+   
+     const result = false;
+    if(document.getElementById("0 0").textContent==="X" && document.getElementById("0 1").textContent==="X" && document.getElementById("0 2").textContent==="X")
+        {
+            playerTurnLabel.innerText="X Won"
+            result=true;
+            
+        }
+     else if(document.getElementById("1 0").textContent==="X" && document.getElementById("1 1").textContent==="X" && document.getElementById("1 2").textContent==="X")
+        {
+           playerTurnLabel.innerText="X Won"
+            result=true;
+        }
+
+   else if(document.getElementById("2 0").textContent==="X" && document.getElementById("2 1").textContent==="X" && document.getElementById("2 2").textContent==="X")
+        {
+          playerTurnLabel.innerText="X Won"
+            result=true;
+        }
+
+    else    if(document.getElementById("0 0").textContent==="X" && document.getElementById("1 0").textContent==="X" && document.getElementById("2 0").textContent==="X")
+        {
+            playerTurnLabel.innerText="X Won"
+            result=true;
+        }
+      else  if(document.getElementById("0 1").textContent==="X" && document.getElementById("1 1").textContent==="X" && document.getElementById("2 1").textContent==="X")
+        {
+            playerTurnLabel.innerText="X Won"
+            result=true;
+        }
+
+      else  if(document.getElementById("0 2").textContent==="X" && document.getElementById("1 2").textContent==="X" && document.getElementById("2 2").textContent==="X")
+        {
+            playerTurnLabel.innerText="X Won"
+            result=true;
+        }
+        
+     else   if(document.getElementById("0 0").textContent==="X" && document.getElementById("1 1").textContent==="X" && document.getElementById("2 2").textContent==="X")
+        {
+            playerTurnLabel.innerText="X Won"
+            result=true;
+        }
+       else   if(document.getElementById("0 2").textContent==="X" && document.getElementById("1 1").textContent==="X" && document.getElementById("2 0").textContent==="X")
+        {
+            playerTurnLabel.innerText="X Won"
+            result=true;
+        }
+        //======== "O" WIN CONDITIONS=========//
+
+     else       if(document.getElementById("0 0").textContent==="O" && document.getElementById("0 1").textContent==="0" && document.getElementById("0 2").textContent==="O")
+        {
+            playerTurnLabel.innerText="O Won"
+            result=true;
+        }
+   else  if(document.getElementById("1 0").textContent==="O" && document.getElementById("1 1").textContent==="O" && document.getElementById("1 2").textContent==="O")
+        {
+             playerTurnLabel.innerText="O Won"
+            result=true;
+        }
+
+   else if(document.getElementById("2 0").textContent==="O" && document.getElementById("2 1").textContent==="O" && document.getElementById("2 2").textContent==="O")
+        {
+             playerTurnLabel.innerText="O Won"
+            result=true;
+        }
+
+     else   if(document.getElementById("0 0").textContent==="O" && document.getElementById("1 0").textContent==="O" && document.getElementById("2 0").textContent==="O")
+        {
+             playerTurnLabel.innerText="O Won"
+            result=true;
+        }
+     else   if(document.getElementById("0 1").textContent==="O" && document.getElementById("1 1").textContent==="O" && document.getElementById("2 1").textContent==="O")
+        {
+             playerTurnLabel.innerText="O Won"
+            result=true;
+        }
+
+     else   if(document.getElementById("0 2").textContent==="O" && document.getElementById("1 2").textContent==="O" && document.getElementById("2 2").textContent==="O")
+        {
+             playerTurnLabel.innerText="O Won"
+            result=true;
+        }
+        
+     else   if(document.getElementById("0 0").textContent==="O" && document.getElementById("1 1").textContent==="O" && document.getElementById("2 2").textContent==="O")
+        {
+            playerTurnLabel.innerText="O Won"
+            result=true;   
+        }
+        else   if(document.getElementById("0 2").textContent==="O" && document.getElementById("1 1").textContent==="O" && document.getElementById("2 0").textContent==="O")
+        {
+            playerTurnLabel.innerText="O Won"
+            result=true;
+        }
+        
+    if(isTie())
+    {
+        playerTurnLabel.innerText="It's a TIE!!!"
+        result=true;
+    }
+          
+
+        
+  return result;
+}
+
+function isTie()
+{
+  const boxes = document.querySelectorAll('.cell');
+let result= false;
+boxes.forEach(box => {
+    if(box.innerText!=="")
+{
+    result=true;
+}
+else{
+    result=false;
+}
+});
+if(result===true)
+{
+    playerTurnLabel.innerText==="ITS A TIE!!";
+}
+return result;
+}
+
+function getPosition()
+{
+    let max = 3;
+let row = Math.floor(Math.random() * max);
+let col = Math.floor(Math.random() * max);
+let position = row+" "+col
+return position;
+}
+
+
+});
+</script>
+</html>
